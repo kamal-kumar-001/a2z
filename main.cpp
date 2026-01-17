@@ -1,382 +1,100 @@
 #include <bits/stdc++.h>
 using namespace std;
-
-void p1(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j < n; j++)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
-    }
+void countdigi(int n){
+    int x = log10(n) + 1;
+    cout<<x<<endl;
 }
-void p2(int n){
-    for (int i = 0; i < n; i++)
+void reversedigi(int n){
+    int digi = 0, ans = 0;
+    while(n>0)
     {
-        for (int j = 0; j <= i; j++)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
+        digi = n%10;
+        ans = ans*10 + digi;
+        n /= 10;
     }
+    cout<<ans<<endl;
 }
-void p3(int n){
-    for (int i = 0; i < n; i++)
+void Palindrome(int n){
+    // Did not work for number starting from 0 eg: 00100;
+    int x = n, revnum = 0, digi = 0;
+    while (x>0)
     {
-        for (int j = 0; j <= i; j++)
-        {
-            cout<<j+1;
-        }
-        cout<<endl;
+        digi = x%10;
+        revnum = revnum*10 + digi;
+        x/=10;
     }
+    if(revnum == n){
+        cout<<"Yes"<<endl;
+    }else{
+        cout<<"No"<<endl;
+    } 
 }
-void p4(int n){
-    for (int i = 0; i < n; i++)
+void gcd(int a, int b){
+    while (a != 0 && b != 0)
     {
-        for (int j = 0; j <=i; j++)
+        if (a>b)
         {
-            cout<<i+1;
+            a = a%b;
+        }else{
+            b = b%a;
         }
-        cout<<endl;
     }
+    cout<<max(a,b)<<endl;
 }
-void p5(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = n; j > i; j--)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
+void ArmstrongNum(int n){
+    int m = n, result = 0;
+    int x = log10(n)+1;
+    while(m>0){
+        int digi = m%10;
+        result += pow(digi , x);
+        m /= 10;
     }
-}
-void p6(int n){
-    for (int i = 0; i < n; i++)
+    if (result == n)
     {
-        int x = 1;
-        for (int j = n; j > i; j--)
-        {
-            cout<<x++;
-        }
-        cout<<endl;
-    }
-}
-void p7(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = n-1; j > i; j--)
-        {
-            cout<<"  ";
-        }
-        for (int k = 0; k < 2*i+1; k++)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
-    }
-}
-void p8(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j < i; j++)
-        {
-            cout<<"  ";
-        }
-        for (int k = 2*(n-1)+1; k > 2*i ; k--)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
-    }
-}
-void p9(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = n-1; j > i; j--)
-        {
-            cout<<"  ";
-        }
-        for (int k = 0; k < 2*i+1; k++)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
-    }
-     for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j < i; j++)
-        {
-            cout<<"  ";
-        }
-        for (int k = 2*(n-1)+1; k > 2*i ; k--)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
-    }
-}
-void p10(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int k = 0; k <= i; k++)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
-    }
-     for (int i = 0; i < n-1; i++)
-    {
-        for (int k = n-1; k > i ; k--)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
-    }
-}
-void p11(int n){
-    for (int i = 1; i <= n; i++)
-    {
-        for (int k = i; k >= 1; k--)
-        {
-            cout<<k%2;
-        }
-        cout<<endl;
-    }
-}
-void p12(int n){
-    for (int i = 1; i <= n; i++)
-    {
-        for (int k = 1; k <= i; k++)
-        {
-            cout<<k;
-        }
-        for (int k = 2*i; k < 2*n; k++)
-        {
-            cout<<" ";
-        }
-        int x = i;
-        for (int k = 1; k <= i; k++)
-        {
-            cout<<x--;
-            
-        }
-        cout<<endl;
-    }
-}
-void p13(int n){
-    int x = 1;
-    for (int i = 1; i <= n; i++)
-    {
-        for (int k = 1; k <= i; k++)
-        {
-            cout<<x++<<" ";
-        }
-        cout<<endl;
-    }
-}
-void p14(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int k = 0; k <= i; k++)
-        {
-            cout<<char(65+k)<<" ";
-        }
-        cout<<endl;
-    }
-}
-void p15(int n){
-    for (int i = 0; i < n; i++)
-    {
-        int x = 0;
-        for (int k = n; k > i; k--)
-        {
-            cout<<char(65+x++)<<" ";
-        }
-        cout<<endl;
-    }
-}
-void p16(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int k = 0; k <= i; k++)
-        {
-            cout<<char(65+i)<<" ";
-        }
-        cout<<endl;
-    }
-}
-void p17(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int k = n-1; k >= i; k--)
-        {
-            cout<<"  ";
-        }
-        for (int k = 0; k <= i; k++)
-        {
-            cout<<char(65+k)<<" ";
-        }
-        for (int k = i; k > 0; k--)
-        {
-            cout<<char(64+k)<<" ";
-        }
-        cout<<endl;
-    }
-}
-void p18(int n){
-    for (int i = n; i > 0; i--)
-    {
-        for (int k = i; k <= n; k++)
-        {
-            cout<<char(64+k)<<" ";
-        }
-        cout<<endl;
-    }
-}
-void p19(int n){
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = n-1; j >= i; j--)
-        {
-            cout<<"* ";
-        }
-        for (int k = 0; k < 2*i; k++)
-        {
-            cout<<"  ";
-        }
-        for (int j = n-1; j >= i; j--)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
-    }
-     for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j <= i; j++)
-        {
-            cout<<"* ";
-        }
-        for (int k = 2*(n-1); k > 2*i ; k--)
-        {
-            cout<<"  ";
-        }
-        for (int j = 0; j <= i; j++)
-        {
-            cout<<"* ";
-        }
-        cout<<endl;
-    }
-}
-void p20(int n){
-    for (int i = 1; i <= n; i++)
-    {
-        for (int k = 1; k <= i; k++)
-        {
-            cout<<"* ";
-        }
-        for (int k = 2*i; k < 2*n; k++)
-        {
-            cout<<"  ";
-        }
-        for (int k = 1; k <= i; k++)
-        {
-            cout<<"* ";
-            
-        }
-        cout<<endl;
-    }
-    for (int i = 0; i < n-1; i++)
-    {
-        for (int k = n-1; k >i; k--)
-        {
-            cout<<"* ";
-        }
-        for (int k = 0; k <= 2*i+1; k++)
-        {
-            cout<<"  ";
-        }
-        for (int k = n-1; k > i; k--)
-        {
-            cout<<"* ";
-            
-        }
-        cout<<endl;
+        cout<<"Yes"<<endl;
+    }else{
+        cout<<"No"<<endl;
     }
     
 }
-void p21(int n){
-    for (int i = 1; i <= n; i++)
+void printdivisors(int n){
+    vector<int> result;
+    for (int i = 1; i <= sqrt(n); i++)
     {
-        for (int k = 1; k <= n; k++)
+        if (n%i == 0)
         {
-            if (k==1 || k==n || i==1 || i==n)
+            result.push_back(i);
+            if (i != n/i)
             {
-                cout<<"* ";
-            } else{
-                cout<<"  ";
+               result.push_back(n/i);
             }
         }
-        cout<<endl;
-    } 
-}
-void p22(int n){
-         for (int i = 0; i < n; i++)
-    {
-        int x=n;
-        for (int j = 0; j < i; j++)
-        {
-            cout<<x--<<" ";
-        }
-        for (int k = 2*(n-1)+1; k > 2*i ; k--)
-        {
-            cout<<n-i<<" ";
-        }
-        for (int l = i; l > 0; l--)
-        {
-            cout<<n-l+1<<" ";
-        }
         
-        cout<<endl;
     }
- 
-        for (int i = 1; i < n; i++)
+    // sort(result.begin(), result.end());
+    for (auto it: result)
     {
-        int x = n;
-        for (int j = n-1; j > i; j--)
-        {
-            cout<<x--<<" ";
-        }
-        for (int k = 0; k < 2*i+1; k++)
-        {
-            cout<<i+1<<" ";
-        }
-        for (int l = n-i-1; l > 0; l--)
-        {
-            cout<<n-l+1<<" ";
-        }
-        cout<<endl;
+        cout<<it<<" ";
     }
+    cout<<endl;
 }
-void p22better(int n)
-{
-    int size = 2 * n - 1;
-
-    for (int i = 0; i < size; i++)
+void checkprime(int n){
+    for (int i = 2; i*i <= n; i++)
     {
-        for (int j = 0; j < size; j++)
+        if (n%i == 0)
         {
-            int minDist = min({i, j, size - 1 - i, size - 1 - j});
-            cout << n - minDist << " ";
-        }
-        cout << endl;
+            cout<<"No"<<endl;
+            return;
+        }   
     }
+    cout<<"Yes"<<endl;
 }
-
 int main(){
+    // int n,m;
+    // cin>>n>>m;
     int n;
     cin>>n;
-    p22(n);
+    checkprime(n);
     
     return 0;
 }
