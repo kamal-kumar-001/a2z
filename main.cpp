@@ -9,123 +9,225 @@ public:
         }
         cout<<endl;
     }
-    void selectionsort(vector<int> &arr, int n){
+    void largestele(vector<int> &arr, int n){
+        int maxi = INT_MIN;
+        for (int i = 0; i < n; i++)
+        {
+            if (maxi<arr[i])
+            {
+                maxi = arr[i];
+            }
+        }
+        cout<<maxi<<endl;
+    }
+    void seclargestele(vector<int> &arr, int n){
+        int maxi = INT_MIN, secmax= INT_MIN;
+        for (int i = 0; i < n; i++)
+        {
+            if (maxi<arr[i])
+            {
+                secmax = maxi;
+                maxi = arr[i];
+            }else if (arr[i] > secmax && arr[i] != maxi)
+            {
+                secmax = arr[i];
+            }
+        }
+        cout<<secmax<<endl;
+    }
+    void sorted(vector<int> &arr, int n){
         for (int i = 0; i < n-1; i++)
         {
-            int mini = i;
-            for (int j = i+1; j < n; j++)
+            if (arr[i] > arr[i+1])
             {
-                if (arr[j]<arr[mini])
-                {
-                    mini = j;
-                }
+                cout<<"NO"<<endl;
+                return;
             }
-            swap(arr[mini], arr[i]);
         }
+        cout<<"Yes"<<endl;
     }
-    void bubblesort(vector<int> &arr, int n){
+    void removeduplicate(vector<int> &arr, int n){
+        int j=0;
         for (int i = 1; i < n; i++)
         {
-            bool swapped = false;
-            for (int j = 0; j < n-i; j++)
+            if (arr[i] != arr[j])
             {
-                if (arr[j]>arr[j+1])
-                {
-                    swap(arr[j], arr[j+1]);
-                    swapped = true;
-                }
+                j++;
+                arr[j] = arr[i];
             }
-            if (!swapped)
+        }
+        for (int i = 0; i <= j; i++)
+        {
+            cout<<arr[i]<<" ";
+        } 
+    }
+    void reverseanarr(vector<int> &arr, int st, int end){
+        while (st< end)
+        {
+            swap(arr[st],arr[end]);
+            st++;
+            end--;
+        }
+    }
+    void rotatebyk(vector<int> &arr, int n, int k){
+        if(k == 0 || n == 0) return;
+        k = k%n;
+        reverseanarr(arr, 0,n-1);
+        reverseanarr(arr, 0,k-1);
+        reverseanarr(arr, k, n-1);
+    }
+    void move0s(vector<int> &arr, int n){
+        if(n == 0) return;
+        int k = 0;
+        for (int i = 0; i < n; i++)
+        {
+            if (arr[i] != 0)
             {
-                break;
+                swap(arr[k], arr[i]);
+                k++;
+            }
+        }
+    }
+    int ls(vector<int> &arr, int n, int k){
+        for (int i = 0; i < n; i++)
+        {
+            if (arr[i] == k)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+    vector<int> uni(vector<int> &arr1, vector<int> &arr2){
+        vector<int> array;
+        int i=0, j=0;
+        while(i<arr1.size() && j < arr2.size())
+        {
+            if (arr1[i] > arr2[j])
+            {
+                if (array.empty() || array.back() != arr2[j])
+                    array.push_back(arr2[j]);
+                j++;
+            }else if (arr1[i]<arr2[j])
+            {
+                if (array.empty() || array.back() != arr1[i])
+                    array.push_back(arr1[i]);
+                i++;
+            }else 
+            {
+                if (array.empty() || array.back() != arr1[i])
+                    array.push_back(arr1[i]);
+                i++;
+                j++;
+            }
+        }
+        while(i<arr1.size())
+        {
+            if (array.empty() || array.back() != arr1[i])
+                array.push_back(arr1[i]);
+            i++;
+        }
+        while(j<arr2.size())
+        {
+            if (array.empty() || array.back() != arr2[j])
+                array.push_back(arr2[j]);
+            j++;
+        }
+        return array;
+    }
+    int missingnum(vector<int> &arr, int n){
+        int xorr = 0;
+        for (int i = 0; i < n; i++)
+        {
+            xorr  ^= arr[i];
+        }
+        for (int i = 0; i <= n; i++)
+        {
+            xorr  ^= i;
+        }
+        return xorr;
+    }
+    int max1s(vector<int> &arr){
+        int n = arr.size();
+        int count =0, localcount=0;
+        for (int i = 0; i < n; i++)
+        {
+            if (arr[i]==1)
+            {
+                localcount++;
+                count = max(localcount, count);
+            }else{
+                localcount = 0;
+            }
+        }
+        return count;
+    }
+    int singleNumber(vector<int> &arr){
+        int n = arr.size();
+        int xorr = 0;
+        for (int i = 0; i < n; i++)
+        {
+            xorr ^=arr[i];
+        }
+        return xorr;
+    }
+    int longestSubarrwithK(vector<int> &arr, int k){
+        int n = arr.size();
+        int maxlen = 0, sum = arr[0], x = 0, y = 0;
+        while (y<n)
+        {
+            while (x<=y && sum > k)
+            {
+                sum -= arr[x++];
             }
             
-        }
-    }
-    void insertionsort(vector<int> &arr, int n){
-        for (int i = 1; i < n; i++)
-        {
-            int key = arr[i], j = i-1;
-            while (j>= 0 && arr[j] > key)
+            if (sum == k)
             {
-                arr[j+1]=arr[j];
-                j--;
+                maxlen = max(y-x+1, maxlen);
             }
-            arr[j+1] = key;
+            y++;
+            if (y<n)
+            {
+                sum+=arr[y];
+            }   
         }
+        
+        return maxlen;
     }
-    void merge(vector<int> &arr, int low, int mid, int high){
-        vector<int> temp;
-        int left = low, right = mid+1;
+    int longestSubarrwithKPnN(vector<int> &arr, int k){
+        int n = arr.size();
+        int maxlen = 0;
+        int sum = 0;
+        map<int, int> prifixsum;
+        for (int i = 0; i < n; i++)
+        {
+            sum += arr[i];
+            if (sum == k)
+            {
+                maxlen = max(maxlen, i + 1);
+            }
+            int rem = sum - k;
+            if (prifixsum.find(sum) != prifixsum.end())
+            {
+                int len = i - prifixsum[rem];
+                maxlen = max(maxlen, len);
+            }
+            if (prifixsum.find(sum) == prifixsum.end())
+            {
+                prifixsum[sum] = i;
+            }
+        }
+        
+        return maxlen;
+    }
 
-        while (left<=mid && right<= high)
-        {
-            if (arr[left]<=arr[right])
-            {
-                temp.push_back(arr[left]);
-                left++;
-            } else{
-                temp.push_back(arr[right]);
-                right++;
-            }
-        }
-        while (left<=mid)
-        {
-            temp.push_back(arr[left]);
-            left++;
-        }
-        while (right<=high)
-        {
-            temp.push_back(arr[right]);
-            right++;
-        }
-        for (int i = low; i <= high; i++)
-        {
-            arr[i] = temp[i-low];
-        }
-        
-    }
-    void mergesort(vector<int> &arr, int low, int high){
-        if (low>= high)
-        {
-            return;
-        }
-        
-        int mid = low + (high-low)/2;
-        mergesort(arr, low, mid);
-        mergesort(arr, mid+1, high);
-        merge(arr, low, mid, high);
-    }
-    int partition(vector<int> &arr, int low, int high){
-        int pivot = arr[high];
-        int i = low - 1;
-        for (int  j = low; j < high; j++)
-        {
-            if (arr[j]<=pivot)
-            {
-                i++;
-                swap(arr[i], arr[j]);
-            }
-        }
-        swap(arr[i+1], arr[high]);
-        return i+1;
-    }
-    void quicksort(vector<int> &arr, int low, int high){
-        if (low < high)
-        {
-            int pivotidx = partition(arr, low, high);
-            quicksort(arr, low, pivotidx-1);
-            quicksort(arr, pivotidx+1, high);
-        }
-        
-    }
 };
 int main(){
     Solution sol;
-    vector<int> array = {13,46,24,52,20,9};
-    // sol.insertionsort(array, array.size());
-    sol.quicksort(array, 0, array.size()-1);
-    sol.print(array);
+    vector<int> array = {-1, 1, 1};
+    int result = sol.longestSubarrwithKPnN(array, 1);
+    // sol.print(result);
+    cout<<result<<endl;
     return 0;
 }
 
