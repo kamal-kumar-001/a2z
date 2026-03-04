@@ -3,148 +3,148 @@ using namespace std;
 class Solution
 {
 public:
-    int maxOne(vector<vector<int>> &matrix){
-        int n = matrix.size(), m = matrix[0].size();
-        int index = -1, maxcount = 0;
-        for (int i = 0; i < n; i++)
+    string removeOuterParentheses(string s) {
+        int count = 0;
+        string ans = "";
+        for (char c : s)
         {
-            int low = 0;
-            int high = m-1;
-            int firstOne = m;
-            while (low <= high)
+            if (c == '(')
             {
-                int mid = (low+high)/2;
-                if (matrix[i][mid] == 1)
+                if (count>0)
                 {
-                    firstOne = mid;
-                    high = mid-1;
-                }else{
-                    low = mid+1;
+                    ans+=c;
+                }
+                count++;
+            }else 
+            {
+                count--;
+                if (count > 0){
+                    ans+=c;
                 }
             }
-            int count = m - firstOne;
-            if (count > maxcount)
+        }
+        return ans;
+    }
+    string reverseWords(string s) {
+        string ans = "";
+        int i = s.length()-1;
+        while (i>=0)
+        {
+            while (i>=0 && s[i] == ' ')
             {
-                maxcount = count;
-                index = i;
+                i--;
+            }
+            if(i<0) break;
+            int end = i;
+            while (i>=0 && s[i] != ' ')
+            {
+                i--;
+            }
+            string word = s.substr(i+1, end - i);
+            if (!ans.empty()) {
+                ans += " ";
+            }
+            ans+=word;
+        }
+        return ans;
+    }
+    string largestOddNumber(string s) {
+        int end = -1;
+        for (int i = s.length()-1; i>=0; i--)
+        {
+            if (s[i]%2 != 0)
+            {
+               end = i;
+               break; 
             }
         }
-        return index;
+        return s.substr(0, end+1);
     }
-    int searchIn2D(vector<vector<int>> &matrix, int k){
-        int n = matrix.size(), m = matrix[0].size();
-        int low = 0;
-        int high = n*m-1;
-        while (low <= high)
+    string longestCommonPrefix(vector<string>& strs) {
+        if (strs.empty()) return "";
+        int minlen = INT_MAX;
+        for (int i = 0; i < strs.size(); i++)
         {
-            int mid = (low+high)/2;
-            int row = mid/m;
-            int col = mid%m;
-            if (matrix[row][col] == k)
+            if(strs[i].length()<minlen){
+                minlen = strs[i].length();
+            }
+        }
+        int end = 0;
+        string s = strs[0];
+        while (minlen>end)
+        {
+            char ch = strs[0][end];
+            for (int i = 0; i < strs.size(); i++)
             {
-                return 1;
-            } else if (matrix[row][col] < k)
+                if(ch != strs[i][end]){
+                    return strs[0].substr(0, end);
+                }
+            }
+            end++;
+        }
+        return s.substr(0, end);
+    }
+    bool isIsomorphic(string s, string t) {
+        if (s.size() != t.size()) return false;
+
+        unordered_map<char, char> mapST;
+        unordered_map<char, char> mapTS;
+
+        for (int i = 0; i < s.size(); i++) {
+            char c1 = s[i];
+            char c2 = t[i];
+
+            if (mapST.count(c1)) {
+                if (mapST[c1] != c2) return false;
+            } else {
+                mapST[c1] = c2;
+            }
+
+            if (mapTS.count(c2)) {
+                if (mapTS[c2] != c1) return false;
+            } else {
+                mapTS[c2] = c1;
+            }
+        }
+
+        return true;
+    }
+    bool rotateString(string s, string goal) {
+        if (s.size() != goal.size()) return false;
+        for (int i = 0; i < s.size(); i++)
+        {
+            if (s == goal)
             {
-                low = mid+1;
+                return true;
             }else{
-                high = mid-1;
+                char ch = s[0];
+                s.erase(0,1);
+                s.push_back(ch);
             }
         }
-        return -1;
+        return false;
     }
-    int searchIn2DII(vector<vector<int>> &matrix, int k){
-        int n = matrix.size(), m = matrix[0].size();
-        int row = 0;
-        int col = m-1;
-        while (row < n && col >= 0)
-        {
-            if (matrix[row][col] == k)
-            {
-                return 1;
-            } else if (matrix[row][col] < k)
-            {
-                row++;
-            }else{
-                col--;
-            }
-        }
-        return -1;
-    }
-    int maxElement(vector<vector<int>>& arr, int col) {
-          int n = arr.size();
-          int max_val = INT_MIN;
-          int index = -1;
-  
-          for (int i = 0; i < n; i++) {
-              if (arr[i][col] > max_val) {
-                  max_val = arr[i][col];
-                  index = i;
-              }
-          }
-          return index;
-      }
-    vector<int> findPeakGrid(vector<vector<int>>& matrix) {
-        int n = matrix.size();
-        int m = matrix[0].size();
-        int low = 0;
-        int high = m-1;
-        while (low<=high)
-        {
-            int mid = (low+high)/2;
-            int row = maxElement(matrix, mid);
-            int left = mid - 1 >= 0 ? matrix[row][mid - 1] : INT_MIN;
-            int right = mid + 1 < m ? matrix[row][mid + 1] : INT_MIN;
-            if (matrix[row][mid] > left && matrix[row][mid] > right) {
-                  return {row, mid};
-              } 
-              else if (left > matrix[row][mid]) {
-                  high = mid - 1;
-              } 
-              else {
-                  low = mid + 1;
-              }
-        }
-        return {-1, -1};
-    }
-    int countLessEqual(vector<int>& row, int mid) {
-        return upper_bound(row.begin(), row.end(), mid) - row.begin();
-    }
-    int findMedian(vector<vector<int>> &matrix){
-        int rows = matrix.size();
-        int cols = matrix[0].size();
+    bool isAnagram(string s, string t) {
+        if (s.size() != t.size()) return false;
 
-        int low = matrix[0][0];
+        vector<int> count(26, 0);
 
-        int high = matrix[0][cols - 1];
-        for (int i = 1; i < rows; i++) {
-            low = min(low, matrix[i][0]);
-            high = max(high, matrix[i][cols - 1]);
-        }
-         while (low < high) {
-            int mid = (low + high) / 2;
-
-            int count = 0;
-            for (int i = 0; i < rows; i++) {
-                count += countLessEqual(matrix[i], mid);
-            }
-
-            if (count < (rows * cols + 1) / 2)
-                low = mid + 1;
-            else
-                high = mid;
+        for (int i = 0; i < s.size(); i++) {
+            count[s[i] - 'a']++;  
+            count[t[i] - 'a']--;  
         }
 
-        return low;
+        for (int i = 0; i < 26; i++) {
+            if (count[i] != 0) return false;
+        }
+
+        return true;
     }
 };
 int main()
 {
     Solution sol;
-    vector<vector<int>> matrix = {
-        {1, 3, 5},
-        {2, 6, 9},
-        {3, 6, 9}
-    };
-    cout << sol.findMedian(matrix) << endl;
+    string s = "egg", t = "add";
+    cout << sol.isIsomorphic(s, t) << endl;
     return 0;
 }
